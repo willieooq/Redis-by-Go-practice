@@ -1,14 +1,28 @@
 package main
 
 import (
+	"flag"
 	"fmt"
 	"io"
 	"log"
 	"net"
+
+	"redis-by-go-practice/logger"
 )
 
 func main() {
-	fmt.Println("Start redis")
+	// 命令列輸入的執行環境 go main.go --dev
+	env := flag.String("env", "dev", "Enviorment: dev or prod")
+	// 解析運行環境
+	flag.Parse()
+
+	if *env == "dev" {
+		logger.initDev()
+	} else {
+		logger.initProd()
+	}
+
+	logger.INFO("Start redis on %s", *env)
 	// 1. 監聽端口 6379
 	listener, err := net.Listen("tcp", ":6379")
 
